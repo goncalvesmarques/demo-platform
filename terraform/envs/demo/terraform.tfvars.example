@@ -1,0 +1,5 @@
+# Example only. The demo-up workflow passes these as -var flags.
+demo_id     = "a1b2c3d4e5"
+target      = "vps"
+project     = "api"
+ttl_minutes = 60
