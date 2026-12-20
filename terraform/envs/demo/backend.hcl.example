@@ -1,0 +1,22 @@
+# Copy to backend.hcl (git-ignored) and run:
+#   terraform init -backend-config=backend.hcl
+#   terraform workspace select -or-create <demo-id>
+#
+# Credentials are NOT set here: export AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY
+# with an R2 API token scoped to this bucket only.
+
+bucket = "tfstate-demos"
+key    = "demo-platform/terraform.tfstate"
+region = "auto"
+
+endpoints = {
+  s3 = "https://<CLOUDFLARE_ACCOUNT_ID>.r2.cloudflarestorage.com"
+}
+
+use_path_style              = true
+use_lockfile                = true
+skip_credentials_validation = true
+skip_region_validation      = true
+skip_requesting_account_id  = true
+skip_metadata_api_check     = true
+skip_s3_checksum            = true
